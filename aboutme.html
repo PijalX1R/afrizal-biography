@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Me | Student Profile</title>
+
+  <style>
+    :root{
+      --bg: #0b1220;
+      --card: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.14);
+      --text: #eaf0ff;
+      --muted: rgba(234,240,255,0.72);
+      --accent: #38bdf8;
+      --shadow: 0 18px 45px rgba(0,0,0,0.45);
+      --radius: 18px;
+    }
+
+    *{ box-sizing: border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 15% 0%, rgba(56,189,248,0.18), transparent 65%),
+        radial-gradient(700px 450px at 80% 10%, rgba(34,197,94,0.12), transparent 60%),
+        linear-gradient(180deg, #020617, #000);
+      min-height: 100vh;
+      padding: 28px 14px;
+    }
+
+    .wrap{
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+    }
+
+    .logo{
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 30% 30%, rgba(56,189,248,0.9), rgba(2,6,23,1) 70%);
+      border: 1px solid rgba(56,189,248,0.45);
+      box-shadow: 0 12px 30px rgba(56,189,248,0.18);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .brand h1{
+      font-size: 18px;
+      margin:0;
+      line-height: 1.15;
+    }
+    .brand p{
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .badge{
+      padding: 8px 12px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-top{
+      padding: 18px 18px 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.10);
+      display:flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .title{
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 0.2px;
+    }
+    .subtitle{
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 70ch;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+      padding: 18px;
+    }
+
+    .details{
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(2,6,23,0.35);
+    }
+
+    .row{
+      display:grid;
+      grid-template-columns: 220px 1fr;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(255,255,255,0.10);
+    }
+    .row:last-child{ border-bottom: none; }
+
+    .label{
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .value{
+      font-size: 13px;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .value a{
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(56,189,248,0.5);
+    }
+    .value a:hover{
+      border-bottom-style: solid;
+    }
+
+    .photo{
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(2,6,23,0.35);
+      display:flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+    }
+
+    .photo-frame{
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04);
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .photo-frame img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display:block;
+    }
+
+    .photo small{
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    footer{
+      margin-top: 14px;
+      text-align: center;
+      color: rgba(234,240,255,0.55);
+      font-size: 12px;
+    }
+
+    @media (max-width: 860px){
+      .grid{ grid-template-columns: 1fr; }
+      .row{ grid-template-columns: 1fr; }
+      .badge{ width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div>
+          <h1>About Me</h1>
+          <p>Muhammad Afrizal bin Abd Ghani</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="card-top">
+        <div>
+          <h2 class="title">Student Information</h2>
+          <p class="subtitle">
+            This page contains my course and submission details, along with an image, for lecturer and evaluator reference.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <!-- DETAILS -->
+        <div class="details">
+          <div class="row">
+            <div class="label">Title:</div>
+            <div class="value">Biography of Afrizal Abdghani</div>
+          </div>
+          <div class="row">
+            <div class="label">Name:</div>
+            <div class="value">Muhammad Afrizal bin Abd Ghani</div>
+          </div>
+          <div class="row">
+            <div class="label">Student ID:</div>
+            <div class="value">2024481398</div>
+          </div>
+          <div class="row">
+            <div class="label">Group:</div>
+            <div class="value">NCIMBSF3A</div>
+          </div>
+          <div class="row">
+            <div class="label">Course code:</div>
+            <div class="value">IMS458</div>
+          </div>
+          <div class="row">
+            <div class="label">Course name:</div>
+            <div class="value">Web Design and Development</div>
+          </div>
+          <div class="row">
+            <div class="label">Program code &amp; mode (e-PJJ):</div>
+            <div class="value">CDIM262 – Part Time</div>
+          </div>
+          <div class="row">
+            <div class="label">Faculty:</div>
+            <div class="value">Faculty of Information Science</div>
+          </div>
+          <div class="row">
+            <div class="label">Submission date:</div>
+            <div class="value">7/12/2025</div>
+          </div>
+          <div class="row">
+            <div class="label">Published URL:</div>
+            <div class="value">
+              <a href="https://pijalx1r.github.io/afrizal-biography/" target="_blank" rel="noopener noreferrer">
+                https://pijalx1r.github.io/afrizal-biography/
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- IMAGE -->
+        <aside class="photo">
+          <div class="photo-frame">
+            <img src="16925154528781.jpg" alt="Your image">
+          </div>
+          <small>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Afrizal Abdghani · Generated as a single-file HTML page
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
